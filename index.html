@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Granja Flora Norte</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f6f2;
+    }
+
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #1b5e20;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .botao {
+      display: inline-block;
+      background: #2e7d32;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: #1b5e20;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .escondido {
+      display: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Granja Flora Norte</h1>
+  <p>Plantas • Vasos • Manutenção</p>
+</header>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#plantas">Plantas</a>
+  <a href="#vasos">Vasos</a>
+  <a href="#servicos">Manutenção</a>
+  <a href="#promocoes">Promoções</a>
+  <a href="#admin">Admin</a>
+</nav>
+
+<section id="inicio">
+  <h2>Bem-vindo</h2>
+  <p>Trabalhamos com plantas ornamentais, vasos e serviços de manutenção de jardins.</p>
+  <a class="botao" href="https://wa.me/5584994191707">Falar no WhatsApp</a>
+</section>
+
+<section id="plantas">
+  <h2>Plantas à venda</h2>
+  <div id="listaPlantas"></div>
+</section>
+
+<section id="vasos">
+  <h2>Vasos</h2>
+  <div class="card">Vasos decorativos – consulte valores</div>
+</section>
+
+<section id="servicos">
+  <h2>Manutenção</h2>
+  <div class="card">Manutenção de jardins e plantas – valor sob consulta</div>
+</section>
+
+<section id="promocoes">
+  <h2>Promoções</h2>
+  <div class="card">Confira nossas promoções no WhatsApp</div>
+</section>
+
+<section id="admin">
+  <h2>Área Administrativa</h2>
+  <input type="password" id="senha" placeholder="Digite a senha">
+  <button class="botao" onclick="entrar()">Entrar</button>
+
+  <div id="painel" class="escondido">
+    <h3>Adicionar Planta</h3>
+    <input id="nomePlanta" placeholder="Nome da planta">
+    <input id="precoPlanta" placeholder="Preço">
+    <button class="botao" onclick="adicionarPlanta()">Adicionar</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Granja Flora Norte</p>
+</footer>
+
+<script>
+  const senhaCorreta = "1234";
+  let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
+
+  function entrar() {
+    const senha = document.getElementById("senha").value;
+    if (senha === senhaCorreta) {
+      document.getElementById("painel").classList.remove("escondido");
+      alert("Bem-vindo! Agora você pode editar o site.");
+    } else {
+      alert("Senha incorreta");
+    }
+  }
+
+  function adicionarPlanta() {
+    const nome = document.getElementById("nomePlanta").value;
+    const preco = document.getElementById("precoPlanta").value;
+
+    if (nome && preco) {
+      plantas.push({ nome, preco });
+      localStorage.setItem("plantas", JSON.stringify(plantas));
+      mostrarPlantas();
+      document.getElementById("nomePlanta").value = "";
+      document.getElementById("precoPlanta").value = "";
+    }
+  }
+
+  function mostrarPlantas() {
+    const lista = document.getElementById("listaPlantas");
+    lista.innerHTML = "";
+    plantas.forEach(p => {
+      lista.innerHTML += `
+        <div class="card">
+          <strong>${p.nome}</strong><br>
+          Preço: R$ ${p.preco}<br>
+          <a class="botao" href="https://wa.me/5584994191707?text=Tenho interesse na planta ${p.nome} - R$ ${p.preco}">
+            Comprar no WhatsApp
+          </a>
+        </div>
+      `;
+    });
+  }
+
+  mostrarPlantas();
+</script>
+
+</body>
+</html>
